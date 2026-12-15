@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POCO 2036 — 아이의 속도에 맞춰, 함께 자라는 일상</title>
+<meta name="description" content="AI 교육·돌봄 파트너, 포코. 아이의 속도와 선택을 존중하는 2036년의 돌봄.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&display=swap">
+<style>
+/* ───────── Tokens (색·폰트는 여기서만 바꾸면 전체 반영) ───────── */
+:root{
+  --bg:#F7FAFF;          /* 바탕 크림 */
+  --bg-2:#EAF2FF;        /* 보조 바탕 */
+  --ink:#14213A;         /* 본문/딥그린 */
+  --ink-2:#5C6B82;       /* 보조 텍스트 */
+  --sprout:#2F80FF;      /* 새싹 그린 (포인트) */
+  --sprout-d:#1A6BEB;
+  --sun:#FFE27A;         /* 보조 포인트 */
+  --coral:#FF9D86;
+  --line:rgba(20,33,58,.12);
+  --card:#FFFFFF;
+  --r:24px;
+  --max:1120px;
+  --font:'Pretendard Variable','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:120px 0;position:relative}
+section.alt{background:var(--bg-2)}
+section.dark{background:var(--ink);color:#F2F6FF}
+section.dark .sub,section.dark p{color:#C3CFE6}
+
+/* ───────── Header ───────── */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:4px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--sprout);display:inline-block;margin-top:8px}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{display:block;padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600;color:var(--ink-2);transition:.2s}
+.nav ul a:hover,.nav ul a.on{background:var(--ink);color:#fff}
+.burger{display:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px}
+
+/* ───────── Common ───────── */
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sprout-d);margin-bottom:18px}
+.eyebrow b{font-size:13px;background:var(--sprout);color:var(--ink);border-radius:99px;padding:2px 10px;letter-spacing:.04em}
+h2{font-size:clamp(30px,4.6vw,52px);line-height:1.22;letter-spacing:-.03em;font-weight:800;margin-bottom:20px}
+h3{font-size:20px;letter-spacing:-.02em;line-height:1.4}
+.sub{font-size:18px;color:var(--ink-2);max-width:640px}
+.head{margin-bottom:64px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:var(--r);padding:32px;border:1px solid var(--line)}
+.card p{font-size:15px;color:var(--ink-2);margin-top:8px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sprout);color:var(--ink);font-weight:800;font-size:14px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:var(--sprout-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* 이미지 자리표시 — 실제 이미지가 생기면 <img>로 교체 */
+.ph{position:relative;border-radius:var(--r);background:
+  repeating-linear-gradient(135deg,rgba(20,33,58,.045) 0 14px,transparent 14px 28px),#E4EDFB;
+  border:1.5px dashed rgba(20,33,58,.3);display:grid;place-items:center;text-align:center;color:var(--ink-2);font-size:13px;font-weight:600;padding:20px;min-height:260px}
+.ph small{display:block;font-weight:500;opacity:.8;margin-top:4px}
+.dark .ph{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3);color:#C3CFE6}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ───────── Hero ───────── */
+.hero{padding:150px 0 100px;min-height:100vh;display:flex;align-items:center;background:
+  radial-gradient(circle at 78% 30%,rgba(47,128,255,.28),transparent 45%),
+  radial-gradient(circle at 10% 90%,rgba(246,196,83,.25),transparent 40%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero small{font-weight:700;letter-spacing:.2em;color:var(--sprout-d);font-size:13px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.14;letter-spacing:-.04em;font-weight:800;margin:18px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sprout) 62% 92%,transparent 92%)}
+.hero p{font-size:19px;color:var(--ink-2);max-width:480px;margin-bottom:34px}
+.hero .ph{min-height:480px;border-radius:200px 200px 40px 40px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ───────── 02 Meet POCO : CSS 얼굴 (임시) ───────── */
+.meet{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.face-stage{background:var(--ink);border-radius:var(--r);padding:48px 32px 36px;text-align:center}
+.face{width:min(300px,100%);aspect-ratio:1/.82;margin:0 auto;background:#0F1C14;border-radius:44% 44% 40% 40%;border:6px solid #E9E4D2;display:flex;align-items:center;justify-content:center;gap:16%;position:relative;overflow:hidden}
+.eye{width:18%;aspect-ratio:1/1.25;background:var(--sprout);border-radius:50%;transition:all .35s cubic-bezier(.3,1.6,.5,1);animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.face[data-e="happy"] .eye{height:auto;aspect-ratio:1/.7;border-radius:100% 100% 0 0;background:var(--sun);transform:translateY(-4px)}
+.face[data-e="curious"] .eye:first-child{transform:scale(1.2)}
+.face[data-e="curious"] .eye:last-child{transform:scale(.8) translateY(-8px)}
+.face[data-e="curious"] .eye{background:#7CC8E8}
+.face[data-e="sleepy"] .eye{aspect-ratio:1/.28;border-radius:99px;background:#9AA7C7;animation:none}
+.face::after{content:"";position:absolute;bottom:16%;width:12%;height:5%;border-bottom:4px solid var(--sprout);border-radius:0 0 99px 99px;opacity:.9}
+.face[data-e="sleepy"]::after{width:6%;border-radius:50%;height:6%;border:3px solid #9AA7C7}
+.face-btns{display:flex;gap:8px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.face-btns button{padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.1);color:#E9E4D2;font-size:14px;font-weight:600;transition:.2s}
+.face-btns button.on{background:var(--sprout);color:var(--ink)}
+.face-cap{margin-top:14px;font-size:14px;color:#C3CFE6;min-height:24px}
+.feat{list-style:none;display:grid;gap:14px;margin:28px 0 0}
+.feat li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.feat li b{min-width:104px;font-size:15px}
+.feat li span{font-size:15px;color:var(--ink-2)}
+table.spec{width:100%;border-collapse:collapse;margin-top:48px;font-size:15px}
+table.spec th,table.spec td{text-align:left;padding:14px 8px;border-bottom:1px solid var(--line)}
+table.spec th{width:160px;color:var(--ink-2);font-weight:600}
+.tbd{display:inline-block;font-size:11px;font-weight:700;background:var(--sun);color:var(--ink);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+
+/* ───────── 03 Care System (4단계 흐름 · 상세) — #care 범위 안에서만 적용 ───────── */
+#care .cs-nav{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+#care .cs-nav::before,#care .cs-nav::after{content:"";position:absolute;top:17px;left:12.5%;height:2px;border-radius:2px}
+#care .cs-nav::before{right:12.5%;background:rgba(255,255,255,.18)}
+#care .cs-nav::after{width:calc(var(--p,0)*25%);background:var(--sprout);transition:width .35s ease}
+#care .cs-tab{display:block;width:100%;text-align:center;padding:0 10px 22px;color:#C3CFE6;position:relative;z-index:1}
+#care .cs-tab i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 12px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.35);font-style:normal;font-weight:800;font-size:13px;transition:.25s}
+#care .cs-tab span{display:block;font-weight:700;font-size:17px;letter-spacing:-.01em}
+#care .cs-tab:hover i{border-color:var(--sprout)}
+#care .cs-tab:focus-visible,#care .cs-btn:focus-visible,#care .cs-back:focus-visible,#care .cs-prog button:focus-visible{outline:2px solid var(--sprout);outline-offset:3px}
+#care .cs-tab[aria-selected=true]{color:#fff}
+#care .cs-tab[aria-selected=true] i{background:var(--sprout);border-color:var(--sprout);color:var(--ink);box-shadow:0 0 0 6px rgba(125,178,255,.22)}
+#care .cs-tab.past i{border-color:var(--sprout);color:var(--sprout)}
+
+#care .cs-panel{border-top:1px solid rgba(255,255,255,.14);padding-top:44px;display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:start}
+#care .cs-pt small{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sprout)}
+#care .cs-pt h3{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;color:#fff;margin:6px 0 14px}
+#care .cs-pt p{font-size:17px}
+#care .cs-btn{margin-top:26px;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-weight:700;font-size:15px;transition:.2s}
+#care .cs-btn::after{content:"+";font-size:18px;line-height:1;transition:transform .2s}
+#care .cs-btn[data-mode=wide]::after{content:"↗"}
+#care .cs-btn[aria-expanded=true]::after{transform:rotate(45deg)}
+#care .cs-btn:hover{background:#fff;color:var(--ink)}
+#care .cs-acc{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);margin-top:8px;padding-top:8px}
+#care .cs-acc[hidden]{display:none}
+
+/* 기본 화면 구조도 */
+#care .cs-dg h5{font-size:12px;font-weight:700;letter-spacing:.14em;color:#9FB0CC;margin-bottom:10px}
+#care .d1{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#care .d1g{border-radius:20px;padding:20px 22px;border:1.5px solid rgba(255,255,255,.3)}
+#care .d1g.td{border-style:dashed;border-color:var(--sprout);background:rgba(125,178,255,.07)}
+#care .d1r{padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+#care .d1r b{display:block;color:#fff;font-size:15px}
+#care .d1r span{color:#C3CFE6}
+#care .d-flow{margin-top:14px;font-size:14px;color:#9FB0CC;text-align:right}
+#care .d2r{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+#care .d2r:first-child{border-top:0}
+#care .d2r b{font-size:15px;color:#fff}
+#care .d2r i{height:2px;background:rgba(255,255,255,.35);position:relative;margin:0 8px}
+#care .d2r i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid rgba(255,255,255,.55);border-right:0}
+#care .d2r span{font-size:15px;color:var(--sprout);font-weight:700}
+#care .d2m{margin-top:6px;border-radius:18px;background:var(--sprout);color:var(--ink);padding:16px 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+#care .d2m small{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.7}
+#care .d2m b{font-size:16px}
+#care .d3n{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+#care .d3n li{position:relative;padding:0 8px 0 0;font-size:14px}
+#care .d3n li:not(:last-child)::after{content:"›";position:absolute;right:2px;top:6px;color:#9FB0CC;font-size:20px;line-height:1}
+#care .d3n em{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);font-style:normal;font-size:12px;font-weight:700;margin-bottom:6px}
+#care .d3n b{display:block;color:#fff;font-size:15px}
+#care .d3n span{color:#9FB0CC;font-size:13px;display:block;line-height:1.5}
+#care .d3n li.j em{background:var(--sprout);border-color:var(--sprout);color:var(--ink)}
+#care .d3f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0;padding-top:14px;border-top:1.5px solid var(--sprout)}
+#care .d3f div{padding:2px 0 0 14px;border-left:2px solid var(--sprout);font-size:14px}
+#care .d3f b{display:block;color:#fff;font-size:15px}
+#care .d3f span{color:#C3CFE6}
+#care .d3r{margin-top:14px;border:1.5px dashed rgba(255,255,255,.3);border-radius:14px;padding:9px 16px;font-size:13px;color:#9FB0CC;text-align:center}
+#care .d3p{margin-top:12px;border-left:3px solid var(--sun);background:rgba(255,226,122,.08);padding:10px 16px;font-size:14px;color:#fff}
+#care .d3p b{color:var(--sun)}
+#care .d4{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center}
+#care .d4 ul{list-style:none}
+#care .d4 li{padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px;color:#fff}
+#care .d4 li:first-child{border-top:0}
+#care .d4 i{height:2px;background:rgba(255,255,255,.35);margin:0 8px;position:relative}
+#care .d4 i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid rgba(255,255,255,.55);border-right:0}
+#care .d4o{border-radius:18px;background:var(--sprout);color:var(--ink);padding:18px 20px}
+#care .d4o small{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.7}
+#care .d4o b{display:block;font-size:17px}
+#care .d4o span{font-size:13px}
+#care .d4x{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+#care .d4x div{padding:10px 0 0 14px;border-left:2px solid rgba(255,255,255,.3);font-size:13px;color:#C3CFE6}
+#care .d4x div.me{border-left-color:var(--sprout)}
+#care .d4x b{display:block;color:#fff;font-size:14px}
+
+/* 상세 공통 (인라인 펼침 + 상세 화면) */
+#care .cs-lead h4{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;color:#fff;margin-bottom:8px}
+#care .cs-lead p{font-size:16px;max-width:720px}
+#care .cs-lead{padding:30px 0 6px}
+#care .cs-s{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:28px 0;border-top:1px solid rgba(255,255,255,.14);margin-top:24px}
+#care .cs-lab b{display:block;font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--sprout)}
+#care .cs-lab span{font-size:13px;color:#9FB0CC}
+#care .cs-cont{min-width:0;font-size:15px;color:#C3CFE6}
+#care .cs-cont>*+*{margin-top:16px}
+#care .cs-cont p{font-size:15px}
+#care .cs-cont b{color:#fff}
+#care .cs-t{width:100%;border-collapse:collapse;font-size:14px}
+#care .cs-t th,#care .cs-t td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+#care .cs-t thead th{font-size:12px;letter-spacing:.1em;color:#9FB0CC;font-weight:700}
+#care .cs-t td:first-child{color:#fff;font-weight:700;width:34%}
+#care .cs-t tr.g th{padding-top:20px;font-size:13px;color:var(--sprout);letter-spacing:.04em;border-bottom:1.5px solid var(--sprout)}
+#care .cs-t tr.g.td th{border-bottom-style:dashed}
+#care .cs-key{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:13px}
+#care .cs-key span::before{content:"";display:inline-block;width:22px;height:0;border-top:2px solid var(--sprout);vertical-align:middle;margin-right:8px}
+#care .cs-key span.td::before{border-top-style:dashed}
+#care .cs-note{font-size:13px;color:#9FB0CC;border-left:2px solid rgba(255,255,255,.25);padding-left:12px}
+#care .cs-warn{border-left:3px solid var(--sun);background:rgba(255,226,122,.08);padding:12px 16px;color:#fff;font-size:15px}
+#care .cs-warn b{color:var(--sun)}
+#care .cs-tg{display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:99px;white-space:nowrap}
+#care .cs-tg.ai{background:var(--sprout);color:var(--ink)}
+#care .cs-tg.rule{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+#care .cs-st{list-style:none;position:relative}
+#care .cs-st li{display:grid;grid-template-columns:34px 1fr auto;gap:14px;padding:0 0 22px;position:relative}
+#care .cs-st li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:2px;width:2px;background:rgba(255,255,255,.2)}
+#care .cs-st em{width:34px;height:34px;border-radius:50%;border:2px solid var(--sprout);color:var(--sprout);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:var(--ink)}
+#care .cs-st b{display:block;font-size:15px}
+#care .cs-st span{font-size:14px}
+#care .cs-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#care .cs-chips{display:flex;flex-wrap:wrap;gap:8px}
+#care .cs-chips span{padding:5px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:600}
+#care .cs-chips span.s{border-color:var(--sun);color:var(--sun)}
+#care .cs-br{display:grid;gap:0}
+#care .cs-br>div{display:grid;grid-template-columns:1fr 28px 1.25fr;gap:8px;align-items:start;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+#care .cs-br>div:first-child{border-top:0}
+#care .cs-br b{font-size:14px;color:#fff}
+#care .cs-br i{font-style:normal;color:var(--sprout);text-align:center}
+#care .cs-br small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--sprout);margin-bottom:2px}
+#care .cs-br>div.stop small{color:var(--sun)}
+#care .cs-lv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid rgba(255,255,255,.2);border-radius:18px;overflow:hidden}
+#care .cs-lv>div{padding:16px 16px 18px;border-left:1.5px solid rgba(255,255,255,.2);position:relative}
+#care .cs-lv>div:first-child{border-left:0}
+#care .cs-lv small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--sprout)}
+#care .cs-lv h6{font-size:16px;color:#fff;margin:2px 0 8px;font-weight:700}
+#care .cs-lv p{font-size:13px;margin-top:6px}
+#care .cs-lv p b{display:block;font-size:11px;letter-spacing:.1em;color:#9FB0CC;font-weight:700}
+#care .cs-lv>div:last-child{background:rgba(255,226,122,.07)}
+#care .cs-lv>div:last-child small{color:var(--sun)}
+#care .cs-ex{border:1.5px dashed rgba(255,255,255,.35);border-radius:18px;padding:18px 20px}
+#care .cs-ex>small{display:block;font-size:12px;font-weight:700;color:var(--sun);margin-bottom:12px}
+#care .cs-ex ol{list-style:none;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0}
+#care .cs-ex li{padding:0 30px 0 0;position:relative;font-size:13px}
+#care .cs-ex li:not(:last-child)::after{content:"→";position:absolute;right:8px;top:0;color:var(--sprout)}
+#care .cs-ex li b{display:block;font-size:11px;letter-spacing:.1em;color:var(--sprout);margin-bottom:2px}
+#care .cs-ex li span{color:#fff}
+#care .cs-xp{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(255,255,255,.14)}
+#care .cs-xp>div{padding:16px 18px 6px 0}
+#care .cs-xp>div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}
+#care .cs-xp h6{font-size:17px;color:#fff;display:flex;align-items:center;gap:8px}
+#care .cs-xp h6 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+#care .cs-xp p{font-size:13px;margin-top:6px}
+#care .cs-xp p.e{color:#fff;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25)}
+#care .cs-xp p.e b{display:block;font-size:11px;letter-spacing:.1em;color:#9FB0CC;font-weight:700}
+#care .cs-sub{font-size:12px;letter-spacing:.14em;font-weight:700;color:#9FB0CC}
+#care .cs-ab{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px}
+#care .cs-ab i{font-style:normal;width:30px;height:30px;border-radius:8px;background:var(--sprout);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+#care .cs-ab b{font-size:20px;color:#fff;letter-spacing:-.02em}
+#care .cs-part{margin-top:44px;padding-top:6px}
+#care .cs-part:first-of-type{margin-top:12px}
+#care .cs-ord{list-style:none;counter-reset:o;display:grid;gap:0}
+#care .cs-ord li{counter-increment:o;display:grid;grid-template-columns:34px 1fr;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#fff}
+#care .cs-ord li::before{content:counter(o);color:var(--sprout);font-weight:800}
+#care .cs-ord li:first-child{border-top:0}
+#care .cs-ord li:first-child::before{color:var(--sun)}
+#care .cs-ord li span{color:#9FB0CC;font-size:13px;display:block}
+
+/* 상세 화면 */
+#care .cs-detail{position:fixed;inset:0;z-index:70;background:#0F1A31;color:#F2F6FF;overflow-y:auto;overscroll-behavior:contain}
+#care .cs-detail[hidden]{display:none}
+#care .cs-dbar{position:sticky;top:0;z-index:2;background:rgba(15,26,49,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.14)}
+#care .cs-dbar .wrap{display:flex;align-items:center;gap:20px;height:64px}
+#care .cs-back{font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.5);color:#fff;white-space:nowrap}
+#care .cs-back:hover{background:#fff;color:var(--ink)}
+#care .cs-prog{list-style:none;display:flex;gap:4px;margin-left:auto}
+#care .cs-prog button{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#9FB0CC;white-space:nowrap}
+#care .cs-prog button b{font-size:11px;letter-spacing:.06em}
+#care .cs-prog button:hover{color:#fff}
+#care .cs-prog button[aria-current=step]{background:var(--sprout);color:var(--ink)}
+#care .cs-where{display:none;font-size:12px;color:#9FB0CC;white-space:nowrap}
+#care .cs-dbody{padding-bottom:96px}
+#care .cs-dtop{padding:44px 0 8px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+#care .cs-dtop small{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sprout)}
+#care .cs-dnav{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+#care .cs-dnav .cs-btn{margin-top:0}
+#care .cs-dnav .cs-btn::after{content:none}
+@media(min-width:1180px){#care .cs-where{display:block}}
+
+@media(max-width:980px){
+  #care .cs-panel{grid-template-columns:1fr;gap:32px}
+  #care .cs-s{grid-template-columns:1fr;gap:12px}
+  #care .cs-lab{display:flex;gap:10px;align-items:baseline}
+  #care .cs-2,#care .cs-xp,#care .d1,#care .d3f,#care .d4x{grid-template-columns:1fr}
+  #care .cs-xp>div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.14);margin-top:10px}
+  #care .cs-lv{grid-template-columns:1fr 1fr}
+  #care .cs-lv>div:nth-child(3){border-left:0}
+  #care .cs-lv>div:nth-child(n+3){border-top:1.5px solid rgba(255,255,255,.2)}
+  #care .cs-ex ol{grid-template-columns:1fr;gap:12px}
+  #care .cs-ex li{padding:0 0 0 0}
+  #care .cs-ex li:not(:last-child)::after{content:"↓";position:static;display:block;margin-top:6px}
+}
+@media(max-width:700px){
+  #care .cs-prog button span{display:none}
+  #care .cs-prog button{padding:6px 10px}
+}
+@media(max-width:620px){
+  #care .cs-nav{grid-template-columns:1fr}
+  #care .cs-nav::before{left:17px;right:auto;top:20px;bottom:40px;width:2px;height:auto}
+  #care .cs-nav::after{display:none}
+  #care .cs-tab{display:flex;align-items:center;gap:14px;text-align:left;padding:0 0 18px}
+  #care .cs-tab i{margin:0;flex:none}
+  #care .d3n{grid-template-columns:1fr;gap:12px}
+  #care .d3n li:not(:last-child)::after{content:"↓";position:static;display:block;margin-top:4px}
+  #care .d3n li{display:grid;grid-template-columns:30px 1fr;padding:0}
+  #care .d3n li>*{grid-column:2}
+  #care .d3n li em{grid-column:1;grid-row:1/3}
+  #care .d4{grid-template-columns:1fr}
+  #care .d4 i,#care .d2r i{display:none}
+  #care .d2r{grid-template-columns:1fr;gap:2px}
+  #care .d2r span::before{content:"→ "}
+  #care .d2m{grid-template-columns:1fr}
+  #care .cs-br>div{grid-template-columns:1fr}
+  #care .cs-br i{text-align:left}
+  #care .cs-st li{grid-template-columns:34px 1fr}
+  #care .cs-st li .cs-tg{grid-column:2;justify-self:start}
+  #care .cs-lv{grid-template-columns:1fr}
+  #care .cs-lv>div{border-left:0;border-top:1.5px solid rgba(255,255,255,.2)}
+  #care .cs-lv>div:first-child{border-top:0}
+  #care .cs-t td:first-child{width:40%}
+  #care .cs-back{padding:7px 12px}
+}
+
+/* ───────── 04 Getting Started ───────── */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:36px}
+.steps button{text-align:left;padding:18px 16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);transition:.2s}
+.steps button small{display:block;color:var(--sprout-d);font-weight:800;font-size:12px;letter-spacing:.1em}
+.steps button span{font-weight:700;font-size:15px;line-height:1.35;display:block;margin-top:4px}
+.steps button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.steps button.on small{color:var(--sprout)}
+.gs{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+#start .steps button em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--ink-2);margin-top:6px}
+#start .steps button.on em{color:#C3CFE6}
+#start .gs-screen{border-radius:var(--r);border:1.5px solid var(--line);background:#fff;padding:12px;box-shadow:0 24px 50px -32px rgba(20,33,58,.4)}
+#start .gs-screen .ph{min-height:340px;border-radius:calc(var(--r) - 10px)}
+#start .gs-screen img{width:100%;height:auto;border-radius:calc(var(--r) - 10px)}
+.gs-text h3{font-size:28px;margin-bottom:12px;letter-spacing:-.03em}
+.gs-text p{color:var(--ink-2);font-size:17px}
+#start .gs-who{display:inline-block;font-size:12px;font-weight:700;color:var(--sprout-d);background:var(--bg-2);border-radius:99px;padding:2px 12px;margin-bottom:12px}
+#start .gs-key{list-style:none;margin:20px 0 0;color:var(--ink);font-size:15px}
+#start .gs-key li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+#start .gs-key li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sprout);margin-top:11px}
+#start .gs-seq{counter-reset:gs}
+#start .gs-seq li{counter-increment:gs}
+#start .gs-seq li::before{content:counter(gs);width:24px;height:24px;margin-top:0;display:grid;place-items:center;background:var(--sprout);color:#fff;font-size:12px;font-weight:800}
+#start .gs-note{margin-top:16px;font-size:14px;color:var(--ink-2);border-left:2px solid var(--sprout);padding-left:12px}
+#start .gs-more{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;padding:0 18px;background:rgba(255,255,255,.6)}
+#start .gs-more summary{padding:14px 0;font-size:15px}
+#start .gs-types{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0 0 16px}
+#start .gs-types li{padding:5px 14px;border-radius:99px;background:var(--bg-2);font-size:14px;font-weight:600}
+#start .gs-done{margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}
+#start .gs-done .btn{margin-top:12px;background:var(--sprout);color:#fff;font-size:14px;padding:10px 20px}
+#start .gs-nav{display:flex;gap:10px;margin-top:28px}
+#start .gs-nav button{padding:10px 20px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:14px}
+#start .gs-nav button:disabled{opacity:.35;cursor:default}
+#start .steps button:focus-visible,#start .gs-nav button:focus-visible,#start .gs-more summary:focus-visible,#start .gs-done .btn:focus-visible{outline:2px solid var(--sprout-d);outline-offset:3px}
+
+/* ───────── 05 Everyday ───────── */
+.day{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.day-sticky{position:sticky;top:100px;align-self:start}
+.day-sticky .ph{min-height:420px}
+.day-clock{font-size:64px;font-weight:800;letter-spacing:-.04em;color:var(--sprout);line-height:1;margin-bottom:12px}
+.tl{list-style:none;border-left:2px solid rgba(255,255,255,.18);margin-left:8px}
+.tl li{padding:0 0 56px 36px;position:relative;opacity:.38;transition:.4s}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.4);transition:.4s}
+.tl li.on{opacity:1}
+.tl li.on::before{background:var(--sprout);border-color:var(--sprout);box-shadow:0 0 0 6px rgba(47,128,255,.25)}
+.tl small{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--sprout)}
+.tl h3{font-size:24px;margin:2px 0 6px;color:#fff}
+.tl p{font-size:16px}
+
+/* ───────── 06 Connected Home ───────── */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tabs button{padding:10px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;transition:.2s}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prod{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--card);border-radius:36px;border:1px solid var(--line);overflow:hidden}
+.prod .ph{border-radius:0;border:0;border-right:1.5px dashed rgba(20,33,58,.3);min-height:480px}
+.prod-body{padding:44px}
+.prod-body h3{font-size:30px;margin-bottom:6px;letter-spacing:-.03em}
+.prod-body .lead{color:var(--ink-2);margin-bottom:26px}
+.prod-body dl{display:grid;gap:18px}
+.prod-body dt{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--sprout-d)}
+.prod-body dd{font-size:15px;color:var(--ink);margin-top:2px}
+.walk{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--ink);color:#fff;border-radius:var(--r);padding:28px 36px;flex-wrap:wrap}
+.walk h3{font-size:22px}.walk p{color:#C3CFE6;font-size:15px}
+.walk .btn{background:var(--sprout);color:var(--ink)}
+
+/* ───────── 07 Care Principles ───────── */
+.pr .card{display:flex;flex-direction:column;gap:6px}
+.pr .tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:99px;padding:3px 12px;background:var(--bg-2);color:var(--ink-2);margin-top:auto}
+.noai{margin-top:20px;border-radius:36px;background:var(--ink);color:#fff;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.noai p{color:#C3CFE6}
+.noai h3{font-size:30px;margin-bottom:12px}
+.noai .ph{min-height:240px}
+
+/* Everyday 모바일: 현재 장면을 상단에 고정해 단계와 함께 보이게 함 */
+@media(max-width:980px){
+  #everyday .day-sticky{position:sticky;top:64px;z-index:5;display:flex;align-items:center;gap:16px;background:var(--ink);padding:10px 0 12px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.14)}
+  #everyday .day-clock{font-size:34px;margin:0;flex:none}
+  #everyday .day-sticky .ph{min-height:84px;flex:1;padding:10px;font-size:12px}
+}
+/* Experience 준비 중 카드 (링크 없는 비활성 표시) */
+#experience .exp div.card{display:flex;flex-direction:column;gap:6px;min-height:300px}
+
+/* Connected Home · 제품 설명과 작동 순서 (#home 범위) */
+#home .ch-role{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--sprout-d);margin-bottom:8px}
+#home .ch-intro{color:var(--ink-2);font-size:15px;margin-top:10px}
+#home .ch-feat{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#home .ch-feat li{padding:5px 14px;border-radius:99px;background:var(--bg-2);font-size:13px;font-weight:600}
+#home .ch-flow{grid-column:1/-1;border-top:1px solid var(--line);padding:26px 44px 32px;background:rgba(234,242,255,.5)}
+#home .ch-flow h4{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--sprout-d);margin-bottom:4px}
+#home .ch-when{font-size:16px;font-weight:700;margin-bottom:18px}
+#home .ch-steps{list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr);position:relative}
+#home .ch-steps::before{content:"";position:absolute;top:15px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:rgba(20,33,58,.2)}
+#home .ch-steps li{position:relative;text-align:center;padding:0 12px;font-weight:700;font-size:15px;line-height:1.5}
+#home .ch-steps i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 10px;border-radius:50%;background:#fff;border:2px solid var(--sprout-d);color:var(--sprout-d);font-style:normal;font-size:12px;font-weight:800;position:relative}
+#home .ch-steps li:last-child i{background:var(--sprout-d);color:#fff}
+@media(max-width:620px){
+  #home .ch-flow{padding:24px 28px 28px}
+  #home .ch-steps{grid-template-columns:1fr}
+  #home .ch-steps::before{left:15px;right:auto;top:16px;bottom:34px;width:2px;height:auto}
+  #home .ch-steps li{display:flex;align-items:center;gap:14px;text-align:left;padding:0 0 18px}
+  #home .ch-steps i{margin:0;flex:none}
+}
+
+/* 포코 충전 존 · 오프 모드 작동 순서 (#principles 범위) */
+#principles .cp-flow{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:28px}
+#principles .cp-flow h4{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--sprout);margin-bottom:18px}
+#principles .cp-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+#principles .cp-steps::before{content:"";position:absolute;top:15px;left:12.5%;right:12.5%;height:2px;background:rgba(255,255,255,.25)}
+#principles .cp-steps li{position:relative;text-align:center;padding:0 12px;font-weight:700;font-size:15px;line-height:1.5;color:#fff}
+#principles .cp-steps i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 10px;border-radius:50%;background:var(--ink);border:2px solid var(--sprout);color:var(--sprout);font-style:normal;font-size:12px;font-weight:800;position:relative}
+#principles .cp-steps li:last-child i{background:var(--sprout);color:var(--ink)}
+@media(max-width:620px){
+  #principles .cp-steps{grid-template-columns:1fr}
+  #principles .cp-steps::before{left:15px;right:auto;top:16px;bottom:34px;width:2px;height:auto}
+  #principles .cp-steps li{display:flex;align-items:center;gap:14px;text-align:left;padding:0 0 18px}
+  #principles .cp-steps i{margin:0;flex:none}
+}
+
+/* ───────── 08 Experience ───────── */
+.exp a.card{display:flex;flex-direction:column;gap:6px;transition:.25s;min-height:300px}
+.exp a.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -20px rgba(20,33,58,.4)}
+.exp .go{margin-top:auto;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.exp .soon{opacity:.6;pointer-events:none}
+
+/* ───────── 09 Support ───────── */
+.sup{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.sup ul.links{list-style:none;display:grid;gap:10px;margin-top:24px}
+.sup ul.links a{display:flex;justify-content:space-between;padding:14px 20px;background:var(--card);border-radius:16px;border:1px solid var(--line);font-weight:600;font-size:15px}
+.sup ul.links a:hover{border-color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--sprout-d);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--ink-2);font-size:15px}
+
+footer{background:var(--ink);color:#C3CFE6;padding:64px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .logo{color:#fff;font-size:28px;margin-bottom:8px}
+footer ul{list-style:none;display:flex;gap:20px;flex-wrap:wrap}
+footer .fine{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:12px;opacity:.7}
+
+/* ───────── Responsive ───────── */
+.nav ul a{white-space:nowrap}
+@media(max-width:1100px){
+  .nav ul{position:fixed;inset:64px 0 auto 0;background:var(--bg);flex-direction:column;padding:12px 24px 24px;border-bottom:1px solid var(--line);display:none}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+}
+@media(max-width:980px){
+  section{padding:84px 0}
+  .nav ul{position:fixed;inset:64px 0 auto 0;background:var(--bg);flex-direction:column;padding:12px 24px 24px;border-bottom:1px solid var(--line);display:none}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+  .hero .wrap,.meet,.gs,.day,.prod,.noai,.sup{grid-template-columns:1fr}
+  .hero{padding-top:110px}.hero .ph{min-height:340px}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .day-sticky{position:static}
+  .prod .ph{border-right:0;border-bottom:1.5px dashed rgba(20,33,58,.3);min-height:300px}
+}
+@media(max-width:620px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .prod-body{padding:28px}
+  .feat li{flex-direction:column;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+/* ───────── Figma 디자인 반영 (화이트·블루 글래스, 블랙 바이저 얼굴) ───────── */
+.logo{font-family:'Outfit',var(--font);font-weight:300;font-size:28px;letter-spacing:-.01em}
+.logo i{display:none}
+.eyebrow b,.num{color:#fff}
+.dark .eyebrow b{color:var(--ink)}
+.dark,.noai{--sprout:#7DB2FF;--sprout-d:#7DB2FF}
+.btn:hover{background:var(--sprout)}
+.walk .btn{color:#fff}
+.card{background:rgba(255,255,255,.78);backdrop-filter:blur(10px)}
+.hero{background:radial-gradient(ellipse 60% 55% at 75% 45%,rgba(47,128,255,.38),transparent 70%),radial-gradient(circle at 5% 5%,rgba(255,244,150,.6),transparent 40%),#fff}
+.hero .ph{border-radius:36px;min-height:440px}
+.hero h1 em{background:linear-gradient(transparent 64%,rgba(47,128,255,.25) 64% 92%,transparent 92%)}
+.face-stage{background:linear-gradient(135deg,#FFFBC8 0%,#C9DCF5 50%,#7BA8FF 100%)}
+.face{background:#06080C;border:10px solid #F4F6FA;border-radius:34% 34% 32% 32%/38% 38% 34% 34%;gap:20%;box-shadow:0 20px 40px -12px rgba(20,33,58,.35)}
+.face::after{display:none}
+.eye{width:9%;aspect-ratio:1/1.9;border-radius:99px;background:#EAF4FF;box-shadow:0 0 16px 5px rgba(140,190,255,.75)}
+.face[data-e="happy"] .eye{width:11%;aspect-ratio:1/.8;border-radius:100% 100% 0 0;background:#FFF0B0;box-shadow:0 0 16px 5px rgba(255,230,140,.7);transform:translateY(-4px)}
+.face[data-e="curious"] .eye{background:#BFE0FF}
+.face[data-e="curious"] .eye:first-child{transform:scale(1.15)}
+.face[data-e="curious"] .eye:last-child{transform:scale(.85) translateY(-8px)}
+.face[data-e="sleepy"] .eye{width:11%;aspect-ratio:1/.22;background:#9FB4DA;box-shadow:0 0 10px 2px rgba(150,180,230,.5)}
+.face-btns button{background:rgba(255,255,255,.55);color:var(--ink)}
+.face-btns button.on{background:var(--ink);color:#fff}
+.face-cap{color:var(--ink)}
+@media(max-width:980px){.hero .ph{min-height:340px}}
+.hero-img{border-radius:36px;overflow:hidden;background:#F1F3F6;box-shadow:0 30px 60px -30px rgba(20,33,58,.35);aspect-ratio:4/5}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:49% 50%;transform:scale(1.25);transform-origin:49% 45%}
+.ph.img{padding:0;border:0;overflow:hidden;background:#F1F3F6}
+.ph.img img{width:100%;height:100%;object-fit:cover;object-position:35% 40%}
+@media(max-width:980px){.hero-img{aspect-ratio:1/1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">poco<i></i></a>
+    <ul id="menu">
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#meet">Meet POCO</a></li>
+      <li><a href="#care">Care System</a></li>
+      <li><a href="#start">Getting Started</a></li>
+      <li><a href="#everyday">Everyday</a></li>
+      <li><a href="#home">Connected Home</a></li>
+      <li><a href="#principles">Care Principles</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#support">Support</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="메뉴 열기">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ───────── HERO ───────── -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <small>POCO 2036</small>
+      <h1>아이의 속도에 맞춰,<br><em>함께 자라는</em> 일상.</h1>
+      <p>학교에서 배운 것을 집에서 아이만의 방식으로. 아이의 선택을 존중하는 AI 교육·돌봄 파트너, 포코.</p>
+      <div class="hero-btns">
+        <a class="btn" href="#experience">포코 체험하기 →</a>
+        <a class="btn ghost" href="#meet">포코 만나기</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="assets/poco-full.png" alt="포코 전신 — 흰색 둥근 몸체와 검은 바이저 얼굴"></div>
+  </div>
+</section>
+
+<!-- ───────── 01 VISION ───────── -->
+<section id="vision">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>01</b> Vision</div>
+      <h2>포코가 지향하는 돌봄</h2>
+      <p class="sub">포코는 학교에서의 배움과 가정에서의 일상을 연결하는 AI 교육·돌봄 파트너입니다. 아이의 성향과 오늘의 상태, 가족이 중요하게 생각하는 돌봄 방식을 바탕으로 아이마다 다른 활동을 제안합니다. 아이가 직접 선택하고 시도할 수 있도록 돕고, 그 경험을 가족과의 대화로 이어갑니다.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="num">1</span><h3>아이의 속도</h3><p>그날의 몸 상태와 흥미에 맞춰 활동의 분량과 방식을 조절합니다.</p></div>
+      <div class="card reveal"><span class="num">2</span><h3>아이의 선택</h3><p>아이가 제안된 활동을 고르거나 바꾸고, 새로운 방법을 제안하거나 거절할 수 있도록 돕습니다.</p></div>
+      <div class="card reveal"><span class="num">3</span><h3>연결된 성장</h3><p>학교에서 배운 내용을 집 안의 놀이와 생활 속 경험으로 확장합니다.</p></div>
+      <div class="card reveal"><span class="num">4</span><h3>가족과 함께하는 돌봄</h3><p>보호자의 돌봄 가치관을 반영하고, 아이의 경험이 가족 간 대화로 이어지도록 돕습니다.</p></div>
+    </div>
+    <div class="ph reveal" style="margin-top:20px;min-height:340px">[ 브랜드 이미지 ]</div>
+    <p class="sub reveal" style="margin-top:32px"><b>poco</b> — 음악 용어 ‘poco a poco’, 조금씩이라는 뜻에서 출발했습니다. 아이마다 다른 속도를 존중하며 조금씩 배워가는 일상을 지향합니다.</p>
+  </div>
+</section>
+
+<!-- ───────── 02 MEET POCO ───────── -->
+<section id="meet" class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>02</b> Meet POCO</div>
+      <h2>아이 눈높이에서 만나는<br>AI 교육·돌봄 로봇</h2>
+      <p class="sub">약 800mm 높이의 둥근 몸체와 표정을 표현하는 얼굴 디스플레이. 포코는 말과 표정으로 아이와 소통하며 가정 내 스마트 기기와 함께 놀이, 학습, 일상 돌봄을 지원합니다.</p>
+    </div>
+    <div class="meet">
+      <div class="reveal">
+        <div class="face-stage">
+          <div class="face" id="face" data-e="calm"><div class="eye"></div><div class="eye"></div></div>
+          <div class="face-btns" id="faceBtns">
+            <button class="on" data-e="calm">기본</button>
+            <button data-e="happy">기쁨</button>
+            <button data-e="curious">궁금</button>
+            <button data-e="sleepy">오프 모드</button>
+          </div>
+          <div class="face-cap" id="faceCap"></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink-2);margin-top:10px">※ 표정 미리보기 시안입니다.</p>
+      </div>
+      <div class="reveal">
+        <ul class="feat">
+          <li><b>외형·구성</b><span>머리, 몸체, 팔로 이루어진 둥근 실루엣과 흰색 외장, 검은 얼굴 디스플레이로 구성됩니다.</span></li>
+          <li><b>디스플레이</b><span>얼굴에는 눈과 표정을 표현하고, 활동 화면은 연결된 모니터나 스마트 월 등에서 제공합니다.</span></li>
+          <li><b>음성·비언어 소통</b><span>말과 표정, 몸짓으로 아이와 소통합니다.</span></li>
+          <li><b>반응 인터랙션</b><span>선택 상황에서 아이의 끄덕임과 고개 젓기를 응답으로 활용하고, 찌푸림 등 이해가 어려울 수 있는 신호에는 추가 설명이 필요한지 확인합니다.</span></li>
+          <li><b>움직임</b><span>머리와 팔의 움직임으로 반응을 표현하고, 2036년 서비스에서는 집 안에서 아이의 활동 위치로 이동합니다.</span></li>
+          <li><b>충전·오프 모드</b><span>보호자가 아이의 오프 모드 요청을 승인하면 충전 존으로 돌아갑니다. 오프 모드에서는 먼저 말을 걸거나 개입하지 않습니다.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g3 reveal" style="margin-top:48px">
+      <div class="ph img"><img src="assets/poco-head.png" alt="포코 얼굴 디테일 — 검은 유리 바이저와 빛나는 눈"></div>
+      <div class="ph">[ 표정 GIF ]</div>
+      <div class="ph">[ 제품 구조도 ]</div>
+    </div>
+    <h3 class="reveal" style="margin-top:56px">제품 구성</h3>
+    <table class="spec reveal" style="margin-top:12px">
+      <tr><th>제품 높이</th><td>약 800mm</td></tr>
+      <tr><th>외관</th><td>흰색 외장 · 검은 얼굴 디스플레이</td></tr>
+      <tr><th>주요 구성</th><td>머리 · 몸체 · 팔 · 얼굴 디스플레이</td></tr>
+      <tr><th>활동 환경</th><td>포코 모니터 · 가정 내 연동 스마트 기기</td></tr>
+      <tr><th>충전 공간</th><td>포코 충전 존</td></tr>
+    </table>
+    <p class="reveal" style="margin-top:12px;font-size:13px;color:var(--ink-2)">전시용 프로토타입을 기반으로 한 제품 콘셉트입니다.</p>
+  </div>
+</section>
+
+<!-- ───────── 03 CARE SYSTEM ───────── -->
+<section id="care" class="dark">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>03</b> Care System</div>
+      <h2>아이에게 맞춰 설계하고, 아이와 함께 바꿔가는 활동</h2>
+      <p class="sub">포코는 학교에서 배운 내용을 바탕으로 아이의 성향과 당일 선택, 보호자의 돌봄 가치관과 학습 목표를 반영해 가정 활동을 설계합니다. 활동 중에도 아이의 선택과 수행에 따라 활동 내용과 도움 방식을 조정합니다.</p>
+    </div>
+    <div class="cs reveal">
+      <ol class="cs-nav" id="csNav" role="tablist" aria-label="Care System 작동 흐름"></ol>
+      <div class="cs-panel" id="csPanel" role="tabpanel"></div>
+    </div>
+  </div>
+
+  <!-- Care System 상세 화면 (기본: 닫힘) -->
+  <div class="cs-detail" id="csDetail" role="dialog" aria-modal="true" aria-labelledby="csdWhere" hidden>
+    <div class="cs-dbar">
+      <div class="wrap">
+        <button class="cs-back" id="csBack" type="button">← 전체 흐름으로</button>
+        <ol class="cs-prog" id="csProg" aria-label="단계 이동"></ol>
+        <span class="cs-where" id="csdWhere"></span>
+      </div>
+    </div>
+    <div class="wrap cs-dbody" id="csdBody"></div>
+  </div>
+</section>
+
+<!-- ───────── 04 GETTING STARTED ───────── -->
+<section id="start">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>04</b> Getting Started</div>
+      <h2>우리 가족의 포코 설정하기</h2>
+      <p class="sub">포코에 가족과 가정 내 스마트 기기를 연결하고, 우리 가족의 돌봄 방식과 아이의 성향을 등록해 주세요.</p>
+    </div>
+    <div class="steps reveal" id="steps" role="group" aria-label="설정 단계"></div>
+    <div class="gs reveal">
+      <div class="gs-screen" id="gsScreen"></div>
+      <div class="gs-text" id="gsText" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 05 EVERYDAY ───────── -->
+<section id="everyday" class="dark">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>05</b> Everyday with POCO</div>
+      <h2>서우와 포코의 하루</h2>
+      <p class="sub">초등학교 1학년 서우가 학교를 마치고 가족과 저녁을 보내기까지, 포코와 함께하는 하루를 따라가 보세요.</p>
+      <p style="margin-top:14px;font-size:14px;color:#9FB0CC;max-width:640px">2036년 가상 이용 시나리오입니다. 시간과 활동 내용은 예시이며 실제 하루의 일정은 아이의 상태와 선택에 따라 달라집니다.</p>
+    </div>
+    <div class="day">
+      <div class="day-sticky">
+        <div class="day-clock" id="clock">15:00</div>
+        <div class="ph" id="dayPh">[ 학교 학습 리포트 ]</div>
+      </div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 06 CONNECTED HOME ───────── -->
+<section id="home">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>06</b> Connected Home</div>
+      <h2>집 전체로 이어지는 돌봄</h2>
+      <p class="sub">포코와 연결된 가정 내 스마트 기기는 아이의 배움과 놀이, 생활, 가족 간 소통을 지원합니다.</p>
+    </div>
+    <div class="tabs reveal" id="tabs"></div>
+    <div class="prod reveal" id="prod"></div>
+    <div class="walk reveal">
+      <div><h3>2036 스마트 홈 둘러보기</h3><p>서우네 집을 방마다 걸어 보며 연동 제품이 어디에 있는지 확인해 보세요.</p></div>
+      <a class="btn" href="https://poco-apartment-walkthrough.surprisingalto64.chatgpt.site" target="_blank" rel="noopener">공간 탐색하기 ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 07 CARE PRINCIPLES ───────── -->
+<section id="principles" class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>07</b> Care Principles</div>
+      <h2>우리 가족이 결정하는 돌봄</h2>
+      <p class="sub">AI가 대신 정하지 않습니다. 무엇을, 어디까지, 누구와 나눌지는 언제나 가족의 몫입니다.</p>
+    </div>
+    <div class="grid g3 pr">
+      <div class="card reveal"><h3>활동 변경과 거부</h3><p>아이는 제안된 활동을 바꾸거나 쉬고 싶을 때, 그만하고 싶을 때 자신의 의사를 표현할 수 있습니다.</p><span class="tag">아이의 권한</span></div>
+      <div class="card reveal"><h3>개입과 도움 수준</h3><p>포코는 보호자의 돌봄 가치관과 아이의 성향을 바탕으로 도움 방식을 설정하고, 활동 중 아이의 실제 반응에 따라 개입 수준을 조절합니다.</p><span class="tag">보호자 설정</span></div>
+      <div class="card reveal"><h3>의견이 다를 때</h3><p>보호자가 바라는 성장 방향을 아이의 성향과 현재 상태에 맞는 활동으로 제안하며, 아이가 직접 선택하고 시도할 수 있도록 돕습니다.</p><span class="tag">조정 원칙</span></div>
+      <div class="card reveal"><h3>정보 수집과 공유</h3><p>포코가 활동 중 기록하는 정보와 보호자에게 전달하는 내용을 구분하고, 아이의 공유 의사를 존중합니다.</p><span class="tag">개인정보</span></div>
+      <div class="card reveal"><h3>보호자 리포트</h3><p>아이가 실제로 선택하고 시도한 활동과 그 과정에서 포코가 제공한 도움을 정리합니다. 아이의 경험을 바탕으로 대화 질문과 후속 활동을 제안하여, 보호자가 함께하지 못했던 시간을 아이와 직접 이야기할 수 있도록 돕습니다.</p><span class="tag">대화 연결</span></div>
+      <div class="card reveal"><h3>역할과 책임</h3><p>포코는 아이의 일상과 배움을 지원하는 돌봄 파트너입니다. 보호자를 대체하지 않으며, 보호자의 돌봄과 판단을 보조합니다.</p><span class="tag">책임 범위</span></div>
+    </div>
+    <div class="noai reveal">
+      <div>
+        <div class="eyebrow" style="color:var(--sprout)">POCO CHARGING ZONE</div>
+        <h3>혼자만의 시간도 존중합니다</h3>
+        <p>포코 충전 존은 포코의 충전 공간이자 홈입니다. 아이가 혼자 있고 싶다고 말하면 포코는 오프 모드를 준비하고, 그 의사를 보호자에게 전달합니다.</p>
+        <p style="margin-top:12px">보호자가 승인하면 포코는 충전 존으로 돌아가 눈을 감고 휴식을 취합니다. 이 시간 동안 먼저 말을 걸거나 개입하지 않고, 아이가 자신만의 시간을 보낼 수 있도록 기다립니다.</p>
+      </div>
+      <div class="ph">[ 포코 충전 존 렌더링 ]</div>
+      <div class="cp-flow">
+        <h4>OFF MODE · 작동 순서</h4>
+        <ol class="cp-steps">
+          <li><i>01</i>오프 모드 요청</li>
+          <li><i>02</i>보호자에게 의사 전달</li>
+          <li><i>03</i>보호자 승인</li>
+          <li><i>04</i>충전 존 복귀 및 오프 모드 전환</li>
+        </ol>
+      </div>
+    </div>
+    <div class="ph reveal" style="margin-top:20px;min-height:260px">[ 개입 범위 도식 · 권한 설정 UI ]</div>
+  </div>
+</section>
+
+<!-- ───────── 08 EXPERIENCE ───────── -->
+<section id="experience">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow"><b>08</b> Experience POCO</div>
+      <h2>포코의 맞춤형 돌봄, 직접 체험하기</h2>
+      <p class="sub">가족의 돌봄 설정부터 아이의 맞춤형 활동, 2036년의 스마트 홈까지 포코의 서비스 경험을 만나보세요.</p>
+    </div>
+    <div class="grid g3 exp">
+      <a class="card reveal" href="https://poco-onboarding-exhibit.surprisingalto64.chatgpt.site" target="_blank" rel="noopener"><span class="num">A</span><h3>우리 가족 돌봄 설정</h3><p>보호자의 돌봄 가치관과 학습 목표를 설정하고, 아이 성향 프로필을 확인하는 과정을 체험합니다.</p><div class="go">체험 시작 <span>↗</span></div></a>
+      <div class="card reveal soon" aria-disabled="true"><span class="num">B</span><h3>아이의 맞춤형 활동</h3><p>아이의 당일 선택을 바탕으로 포코가 제안하는 활동과 도움 방식을 경험합니다.</p><div class="go">체험 준비 중</div></div>
+      <a class="card reveal" href="https://poco-apartment-walkthrough.surprisingalto64.chatgpt.site" target="_blank" rel="noopener"><span class="num">C</span><h3>2036 스마트 홈 탐색</h3><p>서우네 집을 둘러보며 포코와 연결된 스마트 기기를 만나보세요.</p><div class="go">공간 탐색 <span>↗</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 09 SUPPORT ───────── -->
+<section id="support" class="alt">
+  <div class="wrap">
+    <div class="sup">
+      <div class="reveal">
+        <div class="eyebrow"><b>09</b> Support</div>
+        <h2>서비스 이용 안내</h2>
+        <p class="sub">포코의 초기 설정과 활동, 가족 간 정보 공유에 관한 궁금한 점을 확인하세요.</p>
+        <ul class="links">
+          <li><a href="#start">초기 서비스 설정 <span>→</span></a></li>
+          <li><a href="#care">맞춤형 활동 작동 원리 <span>→</span></a></li>
+          <li><a href="#home">가정 내 연동 기기 <span>→</span></a></li>
+          <li><a href="#principles">돌봄 원칙과 정보 공유 <span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <details open><summary>어떤 아이를 위한 서비스인가요?</summary><p>포코는 초등학교 1학년 아이의 방과 후 일상을 중심으로 설계한 AI 교육·돌봄 서비스입니다.</p></details>
+        <details><summary>아이가 포코의 제안을 싫어하면 어떻게 되나요?</summary><p>아이는 활동을 변경하거나 쉬거나 그만할 수 있습니다. 다른 활동을 원하면 포코는 아이의 제안을 반영할 방법을 찾아봅니다. 그만하고 싶다는 의사를 표현하면 추가 활동을 강요하지 않습니다.</p></details>
+        <details><summary>보호자와 아이의 의견이 다르면요?</summary><p>포코는 보호자가 바라는 성장 방향을 아이의 성향과 현재 상태에 맞는 활동으로 제안합니다. 안전과 휴식, 중단 의사 및 아이의 현재 선택을 우선하며, 활동 과정과 포코가 제공한 도움은 보호자 리포트에 담습니다.</p></details>
+        <details><summary>아이가 혼자 있고 싶어 하면 어떻게 되나요?</summary><p>포코는 아이의 오프 모드 요청을 보호자에게 전달합니다. 보호자가 승인하면 포코는 충전 존으로 돌아가 눈을 감고 휴식하며 먼저 말을 걸거나 개입하지 않습니다.</p></details>
+        <details><summary>처음 설정한 성향과 돌봄 가치관에 따라 활동이 고정되나요?</summary><p>처음 설정한 정보는 활동을 설계하고 도움을 제공하는 기본 기준입니다. 실제 활동에서는 아이의 그날 상태와 직접 선택한 내용, 진행 중 반응을 함께 반영합니다.</p></details>
+        <details><summary>이용 시 어떤 점에 유의해야 하나요?</summary><p>포코는 보호자를 대체하지 않는 돌봄 파트너입니다. 보호자는 아이의 안전과 돌봄에 대한 책임을 가지며, 필요한 상황에 직접 판단하고 참여합니다. 현재 웹은 2036년 가정 환경을 가정한 서비스 콘셉트와 체험을 소개합니다.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo">poco</div>아이의 속도에 맞춰, 함께 자라는 일상.</div>
+    <ul>
+      <li><a href="#vision">Vision</a></li><li><a href="#meet">Meet POCO</a></li><li><a href="#home">Connected Home</a></li><li><a href="#support">Support</a></li>
+    </ul>
+    <div class="fine">POCO 2036 — 2036년을 배경으로 한 가상의 AI 교육·돌봄 서비스 디자인 프로젝트입니다.</div>
+  </div>
+</footer>
+
+<script>
+/* ───────── 콘텐츠 데이터 (내용 수정은 여기서) ───────── */
+const START = [
+  {w:'보호자', t:'초기 서비스 설정', seq:1, d:'포코 모니터에서 보호자 계정을 만들고 아이의 프로필을 등록해 주세요. 가정 내 스마트 기기를 연결한 뒤, QR 코드 또는 NFC 인식을 통해 개인 기기에서도 나머지 설정을 이어갈 수 있습니다.', l:['보호자 계정 만들기','아이 프로필 등록','가정 내 스마트 기기 연결','QR 코드 또는 NFC로 개인 기기 연결'], n:'개인 기기에서 완료한 테스트 결과와 설정은 등록된 가족 및 아이 프로필에 연결되어 포코에 반영됩니다.', v:'포코 모니터 초기 설정 UI'},
+  {w:'보호자', t:'돌봄 가치관 및 학습 목표 설정', d:'평소 아이와 함께하는 일상을 떠올리며 돌봄 가치관 테스트에 답해 주세요. 아이에게 길러 주고 싶은 역량을 세 가지 고른 뒤, 그중 가장 중요하게 생각하는 역량을 하나 선택합니다.', l:['돌봄 가치관 9문항','역량 3개 선택','최우선 역량 1개 선택'], n:'돌봄 가치관 테스트를 건너뛰면 포코의 기본 돌봄 설정이 적용됩니다. 학습 목표 설정은 이어서 진행합니다.', m:{t:'돌봄 가치관 유형 4가지', a:['다정한 동행자형','성장 길잡이형','든든한 울타리형','방향 안내자형']}, v:'돌봄 가치관 테스트 UI · 역량 선택 UI'},
+  {w:'보호자', t:'맞춤형 돌봄 결과 확인', d:'돌봄 가치관과 선택한 학습 목표를 바탕으로 우리 아이를 위한 포코의 맞춤형 지원 방향을 확인해 주세요. 결과를 확인하고 설정을 확정하면 아이 성향 테스트로 이어집니다.', l:['돌봄 가치관 결과','종합 지원 방향','구체적인 개입 방식','맞춤형 학습 목표'], v:'보호자 맞춤형 돌봄 결과지 UI'},
+  {w:'아이', t:'아이 성향 테스트', d:'아이가 그림과 일상 속 상황을 보고 자신이라면 어떻게 행동할지 직접 답합니다. 정답은 없어요.', l:['5문항','약 3분','아이가 직접 응답'], m:{t:'아이 성향 유형 8가지', a:['실천 탐험가형','열린 모험가형','열정 도전자형','생생 탐험가형','차근차근 설계자형','생각 탐색가형','곰곰 도전자형','섬세 탐색가형']}, v:'아이 성향 테스트 UI · 질문 삽화'},
+  {w:'아이와 보호자', t:'아이 성향 프로필 확인', d:'아이의 응답을 바탕으로 성향 프로필과 포코의 지원 방식을 확인합니다. 완료한 설정은 포코에 등록되어 이후 맞춤형 활동에 활용됩니다.', l:['아이 성향 프로필','성향에 맞는 활동 구성','활동 중 지원 방식'], done:'우리 가족의 맞춤 돌봄 설정이 완료되었습니다.', link:'포코의 맞춤형 활동 살펴보기', v:'아이 성향 프로필 결과지 UI'}
+];
+const DAY = [
+  ['15:00','학교에서 학습 정보 전달','학교에서 배운 내용과 관련 교육과정, 학교 활동 정보가 가정으로 전달됩니다. 오늘 서우는 더하기와 빼기를 배웠습니다.','학교 학습 리포트'],
+  ['15:40','집에 돌아온 서우','현관 패널이 서우의 귀가를 확인하고 보호자에게 알림을 보냅니다. 포코는 학교 학습 정보를 확인하고 서우를 맞이합니다.','현관 패널 · 귀가 장면'],
+  ['15:50','오늘의 간식 고르기','스마트 냉장고가 보관 중인 식재료와 가족의 식생활 기준, 최근 간식 기록에 맞는 간식을 제안합니다. 서우가 원하는 간식을 고르면 선택 정보가 포코에 전달됩니다.','스마트 냉장고 추천 UI'],
+  ['16:00','오늘 하고 싶은 활동 선택','간식을 먹고 쉬었던 서우는 오늘 몸 상태와 하고 싶은 경험 방식, 관심사, 활동 시간을 직접 고릅니다. 서우는 보물섬 탐험 놀이를 20분 동안 해보기로 합니다.','당일 상태 · 활동 선택 UI'],
+  ['16:10','맞춤형 놀이 시작','포코는 더하기와 빼기를 보물섬에서 동전을 모으고 사용하는 놀이로 구성합니다. 서우는 스마트 월과 인터랙티브 놀이 매트를 활용해 직접 길을 선택하고 동전의 개수를 생각해 봅니다.','스마트 월 · 놀이 매트 · 보물섬 탐험 UI'],
+  ['16:20','필요한 순간에만 도움받기','다리를 건너기 위해 동전 몇 개를 사용해야 할지 고민하던 서우가 힌트를 요청합니다. 포코는 단서를 제안하고, 서우가 다시 스스로 선택할 때까지 기다립니다.','다리 선택 UI · 도움 장면'],
+  ['16:30','활동 마무리와 기록','서우가 활동을 마치면 포코는 실제 선택과 시도, 도움을 받은 과정 등을 보호자 활동 리포트로 정리하고 가족이 나눌 대화 질문을 제안합니다.','보호자 활동 리포트 UI'],
+  ['16:40','혼자만의 시간','서우가 혼자 있고 싶다고 말합니다. 포코는 그 의사를 보호자에게 전달하고, 승인을 받은 뒤 충전 존으로 돌아가 오프 모드로 전환합니다.','포코 충전 존'],
+  ['19:00','보호자가 돌아와 리포트 확인','보호자는 서우가 어떤 활동을 선택하고 어떻게 시도했는지, 포코가 어떤 도움을 주었는지 확인합니다. 오늘의 경험에 대해 서우에게 물어볼 질문도 확인합니다.','보호자 활동 리포트'],
+  ['19:20','가족이 함께하는 저녁','서우는 가족에게 이야기하고 싶은 보물섬 탐험 경험을 선택합니다. 스마트 식탁의 대화 질문을 시작점으로 가족이 서로의 하루를 이야기합니다.','스마트 식탁 오늘의 대화 UI'],
+  ['20:00','마음과 의사를 전하는 시간','서우가 혼자 쉬고 싶다는 의사를 공유하기로 합니다. 방문 앞 감정 공유 조명을 통해 보호자에게 자신의 의사를 전달하고, 보호자는 이를 존중합니다.','방문 앞 감정 공유 조명']
+];
+const HOME = [
+  {n:'현관 패널', role:'현관 · 귀가 확인과 돌봄 시작', d:'서우의 귀가를 확인하고 보호자에게 알림을 보내는 현관 패널입니다. 포코의 학습 리포트 동기화 상태를 함께 표시합니다.', f:['귀가 확인','보호자 귀가 알림','학습 리포트 동기화 상태 표시'], s:'서우가 집에 돌아오면', o:['귀가 확인','보호자에게 귀가 알림 전송 및 포코 학습 리포트 동기화']},
+  {n:'스마트 월', role:'거실 · 맞춤형 놀이와 학습', d:'스마트 월은 거실 벽면 전체를 활용하는 대형 인터랙티브 디스플레이로, 일상적인 정보 확인부터 몰입형 놀이와 학습까지 다양한 경험을 지원합니다. 포코는 학교에서 배운 내용과 서우의 성향, 당일의 상태와 관심사, 보호자의 돌봄 가치관을 반영하여 맞춤형 커리큘럼을 구성합니다. 스마트 월은 이를 시각적·청각적 콘텐츠와 다양한 상호작용으로 구현하며, 집 안의 다른 스마트 기기와 연동해 놀이와 학습 경험을 공간 전체로 확장합니다.', f:['벽면형 대형 디스플레이','영상과 소리','움직임 인식 및 화면 터치','스마트 기기 연동'], s:'서우가 포코와 활동을 시작하면', o:['맞춤형 커리큘럼 구성','스마트 월 콘텐츠 구현','공간을 활용한 놀이·학습 경험']},
+  {n:'인터랙티브 놀이 매트', role:'거실 · 신체 활동과 학습의 연결', d:'인터랙티브 놀이 매트는 포코가 구성한 활동의 내용과 방식에 따라 다양한 신체적·공간적 상호작용을 지원합니다. 서우는 스마트 월과 놀이 매트가 연결된 환경에서 공간을 자유롭게 활용하고 몸을 움직이며, 포코가 제안한 활동을 다양한 방식으로 경험할 수 있습니다.', f:['바닥을 활용하는 놀이 환경','신체적·공간적 상호작용','스마트 월 연동'], s:'포코가 신체 활동을 제안하면', o:['맞춤형 커리큘럼 구성','스마트 기기 연동','놀이 및 학습 경험 확장']},
+  {n:'스마트 냉장고', role:'주방 · 맞춤형 식생활 돌봄', d:'스마트 냉장고는 보관 중인 식재료와 보호자가 설정한 식생활 기준, 최근 서우의 간식 기록을 바탕으로 오늘 먹을 수 있는 간식을 제안합니다. 서우는 추천받은 간식 중 원하는 것을 직접 선택할 수 있습니다. 선택한 정보는 포코에게 전달되어 이후의 돌봄과 활동 계획에 반영됩니다.', f:['식재료 및 식생활 정보 확인','맞춤형 간식 추천','아이의 직접 선택','포코와 선택 정보 연동'], s:'서우가 간식을 먹으려고 하면', o:['식재료 및 식생활 정보 확인','맞춤형 간식 추천','선택 정보 포코에 전달']},
+  {n:'스마트 식탁', role:'주방 · 가족 간 소통', d:'스마트 식탁은 가족이 함께하는 식사 시간이 서로의 일상을 나누고 소통하는 시간으로 확장될 수 있도록 돕습니다. 서우는 하루 동안 경험한 활동 중 가족과 공유하고 싶은 내용을 직접 선택하고, 이를 식사 시간의 대화 주제로 제안할 수 있습니다. 부모는 함께하지 못했던 서우의 방과 후 생활을 이해하고, 아이의 경험과 관심사를 중심으로 자연스럽게 대화를 이어갈 수 있습니다.', f:['상판에 표시되는 대화 UI','공유할 경험 선택','아이와 가족을 위한 대화 질문 제안'], s:'가족이 식탁에 모이면', o:['오늘의 경험 확인','서우가 공유할 이야기 선택','가족 간 대화로 확장']},
+  {n:'감정 공유 조명', role:'서우의 방 · 감정 표현과 존중', d:'감정 공유 조명은 말로 표현하기 어려운 감정이나 의사를 빛으로 전달할 수 있도록 돕습니다. 부모는 방문 앞 조명의 색을 통해 서우가 대화를 원하는지, 혼자만의 시간이 필요한지 파악하고 이를 존중할 수 있습니다. 서우는 자신의 상태를 공유할지 여부를 직접 결정할 수 있습니다.', f:['방문 앞 조명','빛을 통한 의사 전달','아이의 공유 여부 선택'], s:'서우가 자신의 상태를 표현하면', o:['공유할 상태 선택','방문 앞 조명 변화','보호자에게 의사 전달']},
+  {hide:true, n:'스마트 다용도실', lead:'스스로 해 보는 일상', d:'세탁 · 정리 등 일상 활동을 아이가 직접 수행하도록 돕는 공간.', f:'단계별 안내, 안전한 도움', u:'포코가 옆에서 순서를 알려 주고 아이가 직접 합니다.', l:'아이의 수행을 지켜보며 도움 수준을 조절합니다.'},
+  {n:'포코 충전 존', role:'거실 · 혼자만의 시간 존중', d:'포코 충전 존은 포코의 충전 공간이자 홈입니다. 서우가 혼자 있고 싶다고 말하면 포코는 오프 모드를 준비하고, 그 의사를 보호자에게 전달합니다. 보호자의 승인을 받으면 포코는 충전 존으로 돌아가 눈을 감고 휴식을 취합니다. 이 시간 동안 포코는 먼저 말을 걸거나 개입하지 않으며, 서우가 자신만의 시간을 보낼 수 있도록 기다립니다.', f:['포코 전용 충전 공간','보호자 승인 후 오프 모드','먼저 말을 걸거나 개입하지 않음'], s:'서우가 혼자 있고 싶다고 말하면', o:['오프 모드 요청','보호자에게 의사 전달','보호자 승인','충전 존 복귀 및 오프 모드 전환']}
+];
+const EXPR = {calm:'아이와 대화하고 활동을 함께하는 기본 표정입니다.', happy:'아이의 시도와 성취에 기쁜 표정으로 반응합니다.', curious:'아이의 이야기나 새로운 제안에 관심을 표현합니다.', sleepy:'보호자가 오프 모드 요청을 승인하면 충전 존에서 눈을 감고 휴식합니다.'};
+
+/* ───────── 동작 ───────── */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// 모바일 메뉴
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+
+// 표정
+const face=$('#face'),cap=$('#faceCap');
+function setFace(e){face.dataset.e=e;cap.textContent=EXPR[e];$$('#faceBtns button').forEach(b=>b.classList.toggle('on',b.dataset.e===e))}
+$$('#faceBtns button').forEach(b=>b.onclick=()=>setFace(b.dataset.e));
+setFace('calm');
+
+// Getting Started
+const stepsEl=$('#steps');
+START.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<small>STEP ${i+1}</small><span>${s.t}</span><em>${s.w}</em>`;b.onclick=()=>showStep(i);stepsEl.append(b)});
+function showStep(i,f){
+  $$('#steps button').forEach((b,j)=>{b.classList.toggle('on',i===j);j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  const s=START[i],last=START.length-1;
+  $('#gsScreen').innerHTML=`<div class="ph">[ ${s.v} ]<small>가로형 화면 영역 · 실제 UI 이미지 필요</small></div>`;
+  $('#gsText').innerHTML=`<span class="gs-who">${s.w}</span><h3>${i+1}. ${s.t}</h3><p>${s.d}</p>`
+    +`<${s.seq?'ol':'ul'} class="gs-key${s.seq?' gs-seq':''}">${s.l.map(x=>`<li>${x}</li>`).join('')}</${s.seq?'ol':'ul'}>`
+    +(s.n?`<p class="gs-note">${s.n}</p>`:'')
+    +(s.m?`<details class="gs-more"><summary>${s.m.t}</summary><ul class="gs-types">${s.m.a.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'')
+    +(s.done?`<div class="gs-done">${s.done}<br><a class="btn" href="#care">${s.link} →</a></div>`:'')
+    +`<div class="gs-nav"><button type="button" data-go="prev"${i===0?' disabled':''}>← 이전</button><button type="button" data-go="next"${i===last?' disabled':''}>다음 →</button></div>`;
+  $$('#gsText .gs-nav button').forEach(b=>b.onclick=()=>showStep(i+(b.dataset.go==='next'?1:-1),b.dataset.go));
+  if(f){const b=$('#gsText [data-go="'+f+'"]:not(:disabled)')||$('#gsText .gs-nav button:not(:disabled)');b&&b.focus()}
+}
+showStep(0);
+
+// Everyday timeline
+const tl=$('#tl');
+DAY.forEach((d,i)=>{const li=document.createElement('li');li.dataset.time=d[0];li.dataset.i=i;li.innerHTML=`<small>STEP ${i+1}</small><h3>${d[1]}</h3><p>${d[2]}</p>`;tl.append(li)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    $$('#tl li').forEach(l=>l.classList.remove('on'));e.target.classList.add('on');
+    $('#clock').textContent=e.target.dataset.time;
+    $('#dayPh').innerHTML=`[ ${DAY[e.target.dataset.i][3]} ]`;
+  }
+}),{rootMargin:'-40% 0px -50% 0px'});
+$$('#tl li').forEach(l=>io.observe(l));
+
+// Connected Home
+const tabs=$('#tabs');
+const HV=HOME.filter(h=>!h.hide); // hide:true 항목은 데이터만 보존하고 공개 목록에서 제외
+HV.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.textContent=h.n;b.onclick=()=>showHome(i);tabs.append(b)});
+function showHome(i){
+  $$('#tabs button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});
+  const h=HV[i];
+  $('#prod').innerHTML=`<div class="ph">[ ${h.n} 렌더링 ]<small>사용 상황 이미지 · 제품 UI</small></div>
+  <div class="prod-body"><span class="ch-role">${h.role}</span><h3>${h.n}</h3><p class="ch-intro">${h.d}</p>
+  <ul class="ch-feat">${h.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="ch-flow"><h4>작동 순서</h4><p class="ch-when">${h.s}</p>
+  <ol class="ch-steps" style="--n:${h.o.length}">${h.o.map((x,k)=>`<li><i>${k+1}</i>${x}</li>`).join('')}</ol></div>`;
+}
+showHome(0);
+
+// Care System (내용 수정은 여기서)
+const CARE=[
+  {no:'01',t:'활동 전',en:'Before',s:'학교 학습 정보, 아이의 성향, 보호자의 돌봄 설정을 바탕으로 오늘의 몸 상태와 하고 싶은 활동을 확인합니다.',btn:'활동에 활용되는 정보 보기',mode:'acc'},
+  {no:'02',t:'활동 설계',en:'Design',s:'학교에서 배운 핵심 개념을 아이가 선택한 실천·놀이·탐구 활동으로 구성합니다.',btn:'커리큘럼 생성 원리 보기',mode:'wide'},
+  {no:'03',t:'활동 중',en:'During',s:'아이의 새로운 제안과 실제 수행을 확인해 다음 활동과 도움 방식을 조정합니다.',btn:'실시간 활동 조정 원리 보기',mode:'wide'},
+  {no:'04',t:'활동 마무리',en:'After',s:'아이가 실제로 선택하고 시도한 내용과 포코가 제공한 도움을 보호자 리포트로 정리합니다.',btn:'활동 리포트 구성 보기',mode:'acc'}
+];
+const csTag=k=>k==='ai'?'<em class="cs-tg ai">포코의 판단·생성</em>':'<em class="cs-tg rule">정해진 규칙</em>';
+const csSec=(k,ko,inner)=>`<section class="cs-s"><div class="cs-lab"><b>${k}</b><span>${ko}</span></div><div class="cs-cont">${inner}</div></section>`;
+const csSteps=a=>`<ol class="cs-st">${a.map((x,i)=>`<li><em>${i+1}</em><div><b>${x[0]}</b><span>${x[1]}</span></div>${csTag(x[2])}</li>`).join('')}</ol>`;
+
+/* 기본 화면의 구조도 (단계마다 하나) */
+const CARE_DG=[
+`<div class="d1">
+  <div class="d1g pre"><h5>사전에 설정된 정보</h5>
+    <div class="d1r"><b>학교 학습 정보</b><span>핵심 학습 목표</span></div>
+    <div class="d1r"><b>보호자의 돌봄 가치관 · 학습 목표</b><span>안내·도움 방식, 확장 역량의 우선순위</span></div>
+    <div class="d1r"><b>아이의 성향</b><span>시작 방식, 질문 방식, 기본 지원 방식</span></div>
+  </div>
+  <div class="d1g td"><h5>오늘 아이에게 직접 확인</h5>
+    <div class="d1r"><b>몸 상태</b><span>활동 부담, 설명 분량과 단계 수</span></div>
+    <div class="d1r"><b>경험 방식 · 흥미</b><span>중심 행동, 활동 소재와 상황</span></div>
+    <div class="d1r"><b>이용 시간</b><span>전체 분량 (10·20·30분)</span></div>
+  </div>
+</div>
+<p class="d-flow">두 종류의 정보가 함께 활동 설계에 쓰입니다 →</p>`,
+`<div class="d2">
+  ${[['학교 학습 및 교육과정','핵심 학습 목표'],['경험 방식 및 흥미','활동 내용과 중심 행동'],['아이의 성향 및 보호자 설정','활동 구조와 기본 지원 계획'],['당일 몸 상태 및 이용 시간','활동 강도와 분량']].map(r=>`<div class="d2r"><b>${r[0]}</b><i></i><span>${r[1]}</span></div>`).join('')}
+  <div class="d2m"><small>종합 판단</small><b>맞춤형 커리큘럼 생성 → 아이에게 제안</b></div>
+</div>`,
+`<ol class="d3n">
+  <li><em>1</em><b>활동 진행</b><span>현재 활동</span></li>
+  <li><em>2</em><b>반응 확인</b><span>말·선택·수행·도움 요청</span></li>
+  <li class="j"><em>3</em><b>판단</b><span>아래 두 가지</span></li>
+  <li><em>4</em><b>조정</b><span>활동 · 도움 방식</span></li>
+  <li><em>5</em><b>다음 활동</b><span>다시 1로</span></li>
+</ol>
+<div class="d3f">
+  <div><b>A. 활동 내용 조정</b><span>무엇을 할지</span></div>
+  <div><b>B. 개입 방식 조정</b><span>어떻게 도울지</span></div>
+</div>
+<div class="d3r">↺ 두 판단은 독립적으로 또는 동시에 적용되며, 활동이 이어지는 동안 반복됩니다</div>
+<div class="d3p"><b>우선순위</b> 안전 · 휴식 · 중단 의사는 다른 모든 판단 기준보다 먼저 적용됩니다.</div>`,
+`<div class="d4">
+  <ul><li>실제 선택과 수행</li><li>활동이 바뀐 과정과 이유</li><li>포코가 제공한 도움</li></ul>
+  <i></i>
+  <div class="d4o"><small>보호자 활동 리포트</small><b>활동이 끝나면 정리됩니다</b><span>관찰 사실과 포코의 해석을 구분합니다</span></div>
+</div>
+<div class="d4x">
+  <div><b>학교 학습 리포트</b>학교에서 전달되는 학습 정보. 활동 전 단계의 입력입니다.</div>
+  <div class="me"><b>보호자 활동 리포트</b>집에서의 활동이 끝난 뒤 포코가 정리해 보호자에게 전달합니다.</div>
+</div>`
+];
+
+/* 상세: 01 활동 전 (펼침) */
+function careD1(){
+  const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  return `<div class="cs-lead"><h4>활동에 활용되는 정보</h4><p>포코는 학교에서의 학습 내용과 가족의 돌봄 설정, 아이의 성향을 확인하고 그날 아이가 직접 선택한 정보를 함께 반영합니다.</p></div>`
+  +csSec('INPUT → OUTPUT','입력과 반영 요소',
+    `<div class="cs-key"><span>사전에 설정된 정보</span><span class="td">오늘 아이에게 직접 확인하는 정보</span></div>
+    <table class="cs-t"><thead><tr><th>입력 (INPUT)</th><th>반영 요소 (OUTPUT)</th></tr></thead><tbody>
+    <tr class="g"><th colspan="2">사전에 설정된 정보</th></tr>
+    ${row('학교 학습 리포트 및 교육과정','핵심 학습 목표, 최소 관찰 가능 행동, 학교 활동과의 중복 방지')}
+    ${row('보호자의 돌봄 가치관','안내 방식, 도움 제공 시점, 피드백, 도전과 지원 방식')}
+    ${row('보호자의 맞춤형 학습 목표','학교 학습과 자연스럽게 연결할 수 있는 확장 역량의 우선순위')}
+    ${row('아이의 성향','활동 시작 방식, 활동 순서·역할, 질문 방식, 기본 지원 방식')}
+    <tr class="g td"><th colspan="2">오늘 아이에게 직접 확인하는 정보</th></tr>
+    ${row('당일 몸 상태','활동 부담, 이동, 설명 분량과 단계 수')}
+    ${row('당일 경험 방식','실천·놀이·탐구 중 중심 행동')}
+    ${row('구체적 흥미','활동 소재, 상황, 도구 및 구체적 수행 행동')}
+    ${row('이용 시간','준비·활동·정리를 포함한 전체 분량(10·20·30분)')}
+    </tbody></table>
+    <p class="cs-note">세계관에서는 학교 학습 정보를 전달받는 서비스이며, 현재 프로토타입은 참여자의 입력을 바탕으로 가상의 학교 학습 리포트를 구성합니다.</p>`);
+}
+
+/* 상세: 02 활동 설계 (상세 화면) */
+function careD2(){
+  const steps=[
+    ['학교 학습 리포트 및 교육과정 → 핵심 학습 목표','핵심 학습 목표와 이를 적용하는 최소 행동을 설정합니다.','ai'],
+    ['아이가 선택한 실천·놀이·탐구 및 흥미 → 중심 행동','중심 행동과 새로운 생활 상황을 설정합니다.','ai'],
+    ['아이의 성향 및 보호자의 돌봄 가치관 → 활동 구조','시작 방식, 질문 순서, 선택 지점, 기본 도움 계획을 설정합니다. 보호자의 학습 목표는 핵심 학습 목표와 자연스럽게 연결되는 경우 반영합니다.','rule'],
+    ['당일 몸 상태 및 이용 시간 → 활동 강도와 분량','활동 부담, 단계 수와 분량을 조정합니다.','rule'],
+    ['안전과 실행 가능성 확인 → 맞춤 활동 제안','아이가 시작하거나 다른 활동을 요청합니다.','ai']
+  ];
+  const lv=(n,h,c)=>`<tr><td>${n}</td><td>${h}</td><td>${c}</td></tr>`;
+  return `<div class="cs-lead"><h4>커리큘럼은 어떻게 만들어지나요?</h4><p>학교에서 배운 핵심 개념을 유지하면서, 아이가 선택한 방식과 흥미에 맞는 새로운 생활 활동을 구성합니다.</p></div>`
+  +csSec('INPUT','입력 정보',`<div class="cs-chips"><span>학교 학습 리포트 · 교육과정</span><span>실천·놀이·탐구 · 구체적 흥미</span><span>아이의 성향</span><span>보호자의 돌봄 가치관 · 학습 목표</span><span>당일 몸 상태</span><span>이용 시간</span></div>`)
+  +csSec('PROCESS','생성 순서',csSteps(steps)+`<p class="cs-note">“포코의 판단·생성”은 언어모델이 상황을 해석하고 활동을 만드는 단계, “정해진 규칙”은 미리 정의된 지원 기준과 분량 기준을 적용하는 단계를 설명을 위해 나눈 표시입니다.</p>`)
+  +csSec('CONDITION','판단 조건',
+    `<span class="cs-sub">이용 시간에 따른 분량</span>
+    <table class="cs-t"><tbody>
+    ${lv('10분','핵심 시도 1회 및 마무리','')}
+    ${lv('20분','선택적 변형','')}
+    ${lv('30분','추가 탐색이나 공유 기회 포함','')}
+    </tbody></table>
+    <p>준비와 정리를 포함한 시간입니다. 시간이 부족하거나 피곤하면 줄이거나 종료할 수 있습니다.</p>
+    <span class="cs-sub">성향에 따른 활동 구조 (기본 지원 계획)</span>
+    <table class="cs-t"><thead><tr><th>성향 입력</th><th>활동 설계</th></tr></thead><tbody>
+    <tr><td>실행 우선 / 숙고 우선</td><td>직접 시도 후 결과 질문 / 목표·순서를 확인한 뒤 시도</td></tr>
+    <tr><td>좌절 반응이 큰 경우</td><td>작은 단계, 재시도 기회 확보</td></tr>
+    <tr><td>주변 자극에 반응해 활동을 멈추는 경우</td><td>현재 단계 표시, 복귀 안내 준비</td></tr>
+    <tr><td>활동 수준</td><td>움직이는 활동과 앉아서 하는 활동의 비중 조정</td></tr>
+    <tr><td>감정 회복 속도</td><td>휴식 및 다음 행동 제안 방식 조정</td></tr>
+    </tbody></table>
+    <div class="cs-warn"><b>기본 지원 계획일 뿐입니다.</b> 실제 당일 반응이 다르면 현재 반응을 우선합니다.</div>`)
+  +csSec('OUTPUT','실행 결과',`<div class="cs-chips"><span>핵심 학습 목표</span><span>활동 내용 · 순서</span><span>아이의 선택 지점</span><span>도움 계획 및 관찰 기준</span></div><p>맞춤형 커리큘럼으로 구성되어 아이에게 제안됩니다. 아이는 그대로 시작하거나 다른 활동을 요청할 수 있습니다.</p>`)
+  +csSec('EXAMPLE','같은 학습 목표, 다른 경험 방식',
+    `<div class="cs-warn"><b>설명용 가상 사례입니다.</b> 실제 생성 결과가 아닙니다. 공통 주제: 반복되는 규칙</div>
+    <div class="cs-xp">
+      <div><h6><i style="background:var(--coral)"></i>실천</h6><p>배운 내용을 생활 속에서 직접 실행하고 적용하는 활동</p><p class="e"><b>예시</b>컵과 접시를 반복되는 규칙에 맞춰 배치하기</p></div>
+      <div><h6><i style="background:var(--sun)"></i>놀이</h6><p>역할, 규칙, 움직임, 상상과 표현을 활용하는 활동</p><p class="e"><b>예시</b>반복되는 색과 모양으로 블록 마을 만들기</p></div>
+      <div><h6><i style="background:#7CC8E8"></i>탐구</h6><p>관찰하고 비교하며 궁금한 점을 직접 확인하는 활동</p><p class="e"><b>예시</b>집 안의 반복되는 무늬를 찾아 규칙 비교하기</p></div>
+    </div>
+    <p class="cs-note">아이의 성향 유형과 경험 방식은 일대일로 연결하지 않습니다. 아이가 그날 원하는 방식과 흥미를 직접 선택합니다.</p>`);
+}
+
+/* 상세: 03 활동 중 (상세 화면) */
+function careD3(){
+  const A=[
+    ['기존 활동을 계속하려 함','다음 단계 진행',''],
+    ['목표와 직접 연결되는 새로운 제안','제안한 방법으로 다음 단계 변경','직접 연결'],
+    ['목표와 간접 연결 가능','아이의 흥미를 반영한 새로운 문제와 선택지 최대 2개 제안, 아이가 고른 방법으로 변경','간접 연결'],
+    ['연결이 어려운 제안','현재 활동을 멈추고 원할 경우 다른 활동 또는 종료를 안내','연결 어려움'],
+    ['명확한 중단 의사','대안이나 추가 학습을 강요하지 않고 종료','중단 의사']
+  ];
+  return `<div class="cs-lead"><h4>활동 중에는 무엇이 달라지나요?</h4><p>포코는 활동을 진행하는 동안 아이가 하는 말, 직접 고른 선택지, 확인된 수행과 도움 요청을 바탕으로 다음 활동과 지원 방식을 조정합니다. 처음 정한 계획을 그대로 따르도록 강요하지 않습니다.</p></div>`
+  +csSec('LOOP','반복 구조',CARE_DG[2]+`<p class="cs-note">“포코의 판단·생성”은 언어모델이 말과 상황을 해석하거나 선택지·지원을 만드는 단계, “정해진 규칙”은 미리 정의된 우선순위와 대응 기준을 적용하는 단계입니다.</p>`)
+  +`<div class="cs-part"><div class="cs-ab"><i>A</i><b>활동 내용 조정 — 무엇을 할지</b></div>`
+  +csSec('INPUT','입력 정보',`<div class="cs-chips"><span>현재 활동과 핵심 학습 목표</span><span>아이의 성향</span><span>아이의 현재 제안·선택·답변</span><span class="s">보호자 목표 (참고)</span></div><p class="cs-note">보호자 목표는 안전과 아이의 현재 선택에 어긋나지 않는 범위에서 참고합니다.</p>`)
+  +csSec('PROCESS','처리 순서',csSteps([
+    ['아이의 응답 확인','말, 제안, 선택을 파악합니다.','ai'],
+    ['중단·휴식·안전 의사 확인','다른 판단보다 먼저 확인합니다.','rule'],
+    ['현재 학습 목표와 연결 가능성 판단','직접 연결, 간접 연결, 연결 어려움으로 구분합니다.','ai'],
+    ['다음 활동을 유지·변경하거나 종료','아래 조건표에 따라 대응합니다.','rule'],
+    ['아이의 선택 확인 후 진행','아이가 고른 방법으로 이어갑니다.','rule']
+  ]))
+  +csSec('CONDITION','판단 조건 → 대응',`<div class="cs-br">${A.map((r,i)=>`<div${i===4?' class="stop"':''}><b>${r[2]?`<small>${r[2]}</small>`:''}${r[0]}</b><i>→</i><span>${r[1]}</span></div>`).join('')}</div>`)
+  +csSec('OUTPUT','실행 결과',`<p>판단에 따라 후속 활동과 선택지가 실제로 바뀝니다.</p>`)
+  +csSec('EXAMPLE','상황별 작동 예시',`<div class="cs-ex" style="--n:4"><small>설명용 가상 사례 · 실제 생성 결과가 아닙니다</small><ol>
+    <li><b>상황</b><span>안전한 이동 경로를 조사하는 중</span></li>
+    <li><b>아이의 말</b><span>“탐정 말고 자동차 놀이 하고 싶어”</span></li>
+    <li><b>포코의 대응</b><span>같은 개념을 활용할 수 있는 선택지를 제안 (예: 자동차의 길 정하기 / 막힌 길 고치기)</span></li>
+    <li><b>결과</b><span>아이가 고른 방법으로 실제 다음 활동이 바뀜</span></li></ol></div>`)
+  +`</div>`
+  +`<div class="cs-part"><div class="cs-ab"><i>B</i><b>개입 방식 조정 — 어떻게 도울지</b></div>`
+  +csSec('INPUT','입력 정보',`<div class="cs-chips"><span>아이의 성향과 기본 지원 방식</span><span>보호자의 돌봄 가치관</span><span>현재 단계</span><span>실제 수행 · 도움 요청</span><span>자기보고 · 감정 표현</span></div>`)
+  +csSec('PROCESS','처리 순서',csSteps([
+    ['안전·휴식·중단 확인','다른 판단보다 먼저 확인합니다.','rule'],
+    ['실제 수행과 도움 요청 확인','','rule'],
+    ['필요한 도움 수준 결정','아래 개입 수준표에 따릅니다.','rule'],
+    ['짧은 지원 제공','질문, 단서, 선택지 등 한 번에 필요한 만큼만 제공합니다.','ai'],
+    ['아이에게 진행을 돌려줌 → 다음 반응 확인','','rule']
+  ]))
+  +csSec('CONDITION','개입 수준과 전환 조건',
+    `<div class="cs-lv">
+      <div><small>수준 0</small><h6>기다리기</h6><p><b>조건</b>관찰하거나 스스로 시도 중</p><p><b>대응</b>추가 개입 없이 기다림</p></div>
+      <div><small>수준 1</small><h6>선택 지원</h6><p><b>조건</b>시작 방법 또는 선택지를 요청</p><p><b>대응</b>방법·도구 최대 2개 제안</p></div>
+      <div><small>수준 2</small><h6>도움 제공</h6><p><b>조건</b>도움 요청 또는 도움 제안 수락</p><p><b>대응</b>질문 1개, 단서 1개 또는 한 단계 함께하기</p></div>
+      <div><small>수준 3</small><h6>휴식·종료·안전 개입</h6><p><b>조건</b>피로, 명확한 중단 의사, 안전 문제</p><p><b>대응</b>휴식·종료 의사 존중. 안전 문제 시 즉시 중단하고 필요한 보호자 도움 안내</p></div>
+    </div>
+    <div class="cs-warn"><b>다시 스스로 수행하면 도움을 줄입니다.</b> 무응답이나 표정만으로 감정·이해도를 단정하지 않습니다.</div>`)
+  +csSec('OUTPUT','실행 결과',`<p>상태에 맞는 도움 수준의 지원이 짧게 제공되고, 진행은 다시 아이에게 돌아갑니다.</p>`)
+  +csSec('EXAMPLE','상태 전환 예시',`<div class="cs-ex" style="--n:3"><small>설명용 가상 사례 · 실제 생성 결과가 아닙니다</small><ol>
+    <li><b>수준 0 · 기다리기</b><span>아이가 스스로 시도하는 동안 개입하지 않음</span></li>
+    <li><b>수준 2 · 도움 제공</b><span>아이가 도움을 요청하면 질문 1개 또는 단서 1개를 제공</span></li>
+    <li><b>수준 0 · 도움 줄임</b><span>아이가 다시 스스로 수행하면 개입을 줄이고 진행을 돌려줌</span></li></ol></div>`)
+  +`</div>`
+  +csSec('PRIORITY','공통 우선순위',`<ol class="cs-ord">
+    <li>안전 · 휴식 · 중단 의사<span>학습 목표 유지보다 안전과 아이의 중단 의사가 우선합니다.</span></li>
+    <li>아이의 현재 선택 및 도움 요청</li>
+    <li>아이 성향에 따른 기본 지원</li>
+    <li>보호자의 돌봄 목표와 지원 선호</li></ol><p>내용 조정과 개입 방식 조정은 독립적으로도, 동시에 적용될 수도 있습니다.</p>`);
+}
+
+/* 상세: 04 활동 마무리 (펼침) */
+function careD4(){
+  return `<div class="cs-lead"><h4>활동이 끝나면 무엇이 기록되나요?</h4><p>아이가 실제로 선택하고 시도한 과정, 활동이 바뀐 이유, 포코가 제공한 도움을 정리합니다. 보호자가 아이의 경험을 이해하고 직접 대화를 이어갈 수 있도록 돕습니다.</p></div>`
+  +csSec('CONDITION','생성 조건',`<div class="cs-chips"><span>활동 완료</span><span>아이의 명시적 종료</span><span class="s">안전상 중단</span></div>`)
+  +csSec('INPUT','기록하는 것',`<div class="cs-chips"><span>실제 발화</span><span>버튼 선택</span><span>자기보고</span><span>확인된 행동</span></div><p>이 네 가지만 기록합니다.</p>`)
+  +csSec('PROCESS','정리 방식',`<div class="cs-d4p"><p>관찰 사실과 포코의 해석을 구분해 담습니다. 관찰되지 않은 항목은 임의로 채우지 않습니다.</p></div>
+    <ul class="cs-ord"><li>활동 계획을 실제 결과처럼 기록하지 않습니다.</li><li>성취와 감정을 임의로 판단하지 않습니다.</li><li>다음 지원 방향은 리포트의 제안이며, 자동으로 성향이 바뀐다는 뜻이 아닙니다.</li><li>공유는 확인된 설정에 따릅니다.</li></ul>`)
+  +csSec('OUTPUT','보호자 활동 리포트',`<table class="cs-t"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+    <tr><td>오늘의 활동</td><td>학교 학습 내용과 실제 진행한 가정 활동</td></tr>
+    <tr><td>아이가 선택한 것</td><td>처음 고른 방식, 변경한 선택, 확인된 흥미와 직접 제안</td></tr>
+    <tr><td>발견과 문제 해결</td><td>발견, 설명, 시도한 방법과 수정 과정</td></tr>
+    <tr><td>자율성과 의사 표현</td><td>직접 결정, 도움 요청, 실제 표현한 생각과 감정</td></tr>
+    <tr><td>포코가 어떻게 도왔는지</td><td>기다림, 힌트, 선택지, 활동 변경 이유</td></tr>
+    <tr><td>보호자의 돌봄 가치관과 연결</td><td>실제 행동과 지원 내용, 보호자에게 참고가 될 점</td></tr>
+    <tr><td>다음 대화와 활동</td><td>대화 질문, 후속 활동, 다음 지원 방향</td></tr></tbody></table>`)
+  +csSec('NOTE','리포트 구분',`<div class="d4x">
+    <div><b>학교 학습 리포트</b>학교에서 전달되는 학습 정보. 활동 전 단계의 입력입니다.</div>
+    <div class="me"><b>보호자 활동 리포트</b>집에서의 활동이 끝난 뒤 포코가 정리해 보호자에게 전달합니다.</div></div>
+    <p class="cs-note">두 리포트는 서로 다른 문서입니다. 학교 학습 리포트는 활동 설계에 쓰이고, 보호자 활동 리포트는 활동 결과를 정리합니다.</p>`);
+}
+const CARE_D=[careD1,careD2,careD3,careD4];
+
+const csNav=$('#csNav'),csPanel=$('#csPanel'),csDet=$('#csDetail');
+let csIdx=0,csOpener=null;
+CARE.forEach((s,i)=>{
+  const li=document.createElement('li');li.setAttribute('role','presentation');
+  li.innerHTML=`<button class="cs-tab" role="tab" id="cstab${i}" aria-controls="csPanel" type="button"><i>${s.no}</i><span>${s.t}</span></button>`;
+  li.firstChild.onclick=()=>csShow(i);
+  li.firstChild.onkeydown=e=>{
+    const k={ArrowRight:1,ArrowLeft:-1}[e.key];
+    if(k){e.preventDefault();const n=(csIdx+k+CARE.length)%CARE.length;csShow(n);$('#cstab'+n).focus()}
+  };
+  csNav.append(li);
+});
+function csShow(i){
+  csIdx=i;const s=CARE[i];
+  csNav.style.setProperty('--p',i);
+  $$('.cs-tab',csNav).forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;b.classList.toggle('past',j<i)});
+  csPanel.setAttribute('aria-labelledby','cstab'+i);
+  csPanel.innerHTML=`<div class="cs-pt"><small>${s.no} · ${s.en}</small><h3>${s.t}</h3><p>${s.s}</p><button class="cs-btn" id="csMore" type="button" data-mode="${s.mode}" aria-expanded="false">${s.btn}</button></div><div class="cs-dg">${CARE_DG[i]}</div><div class="cs-acc" id="csAcc" hidden></div>`;
+  $('#csMore').onclick=e=>{
+    if(s.mode==='wide'){csOpener=e.currentTarget;csOpen(i)}
+    else{
+      const acc=$('#csAcc'),b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';
+      if(open&&!acc.innerHTML)acc.innerHTML=CARE_D[i]();
+      b.setAttribute('aria-expanded',open);acc.hidden=!open;
+    }
+  };
+}
+function csOpen(i){
+  csIdx=i;csShow(i);
+  $('#csdBody').innerHTML=CARE_D[i]()+`<div class="cs-dnav">${i>1?`<button class="cs-btn" type="button" data-go="${i-1}">← ${CARE[i-1].no} ${CARE[i-1].t} 상세</button>`:'<span></span>'}${i<2?`<button class="cs-btn" type="button" data-go="${i+1}">${CARE[i+1].no} ${CARE[i+1].t} 상세 →</button>`:'<button class="cs-btn" type="button" data-go="back">전체 흐름으로 돌아가기</button>'}</div>`;
+  $('#csdBody').prepend(Object.assign(document.createElement('div'),{className:'cs-dtop',innerHTML:`<small>03 CARE SYSTEM · ${CARE[i].no}</small><h3 style="color:#fff;font-size:clamp(26px,3vw,34px);letter-spacing:-.03em">${CARE[i].t}</h3>`}));
+  $('#csdWhere').textContent=`03 Care System · ${CARE[i].no} ${CARE[i].t} 상세`;
+  $('#csProg').innerHTML=CARE.map((s,j)=>`<li><button type="button" data-p="${j}"${j===i?' aria-current="step"':''}><b>${s.no}</b><span>${s.t}</span></button></li>`).join('');
+  csDet.hidden=false;document.body.style.overflow='hidden';csDet.scrollTop=0;$('#csBack').focus();
+}
+function csClose(){
+  if(csDet.hidden)return;
+  csDet.hidden=true;document.body.style.overflow='';
+  ($('#csMore')||$('#cstab'+csIdx)).focus();
+}
+$('#csBack').onclick=csClose;
+$('#csProg').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const j=+b.dataset.p;
+  if(CARE[j].mode==='wide')csOpen(j);
+  else{csClose();csShow(j);$('#cstab'+j).focus();$('#care .cs').scrollIntoView({block:'start'})}
+};
+$('#csdBody').onclick=e=>{
+  const b=e.target.closest('[data-go]');if(!b)return;
+  if(b.dataset.go==='back')csClose();else csOpen(+b.dataset.go);
+};
+document.addEventListener('keydown',e=>{
+  if(csDet.hidden)return;
+  if(e.key==='Escape'){csClose();return}
+  if(e.key==='Tab'){
+    const f=$$('button',csDet).filter(x=>x.offsetParent!==null);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+csShow(0);
+
+// 스크롤 등장 + 현재 메뉴
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>rio.observe(el));
+const links=$$('#menu a');
+const sio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>sio.observe(s));
+</script>
+</body>
+</html>
